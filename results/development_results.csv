@@ -1,0 +1,547 @@
+alert_id,model,expected_id,predicted_id,correct,valid_mitre_id,response_time_seconds,response
+A019,A,T1115,T1055,0,1,10.1138,"PRIMARY_TECHNIQUE_ID: T1055
+PRIMARY_TECHNIQUE_NAME: T1055 - DoS/Denial of Service for a Network Service
+
+REASONING:
+The observed behavior of a background process accessing clipboard contents immediately after the user copies sensitive information is consistent with the T1055 technique. This technique is used to exfiltrate sensitive data by exploiting the clipboard, which is a common vector for lateral movement in a network. The fact that the process accessed the clipboard contents immediately after the user copied sensitive information suggests that the attacker is attempting to capture the sensitive data as soon as possible.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the background process to determine its legitimacy and whether it has the necessary permissions to access clipboard contents.
+2. Monitor clipboard activity to detect any suspicious access patterns.
+3. Implement clipboard encryption or secure clipboard protocols to prevent unauthorized access.
+
+REFERENCES:
+- T1055: DoS/Denial of Service for a Network Service (https://attack.mitre.org/techniques/T1055)
+- T1210: Use of Encrypted Channel (https://attack.mitre.org/techniques/T1210)"
+A019,B,T1115,T1115,1,1,5.3576,"PRIMARY_TECHNIQUE_ID: T1115
+PRIMARY_TECHNIQUE_NAME: Clipboard Data
+
+REASONING:
+The observed behavior of a background process accessing clipboard contents immediately after the user copied sensitive information is consistent with the technique of Clipboard Data (T1115). This technique involves collecting data stored in the clipboard from users copying information within or between applications. The fact that the background process accessed the clipboard contents immediately after the user copied sensitive information suggests that the process is attempting to collect sensitive information without the user's knowledge or consent.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Analyze the background process: Investigate the background process that accessed the clipboard contents to determine its purpose and potential malicious intent.
+2. Review system logs: Examine system logs to determine if the process has accessed the clipboard contents on other occasions.
+3. Check for suspicious activity: Monitor system activity for any signs of suspicious behavior, such as unusual network activity or unauthorized access to sensitive data.
+4. Implement clipboard protection: Consider implementing clipboard protection measures, such as encryption or secure storage, to prevent unauthorized access to sensitive information.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1115
+- MSDN Clipboard
+- clip_win_server
+- CISA_AA21_200B
+- Operating with EmPyre"
+A019,C,T1115,T1115,1,1,5.8649,"PRIMARY_TECHNIQUE_ID: T1115
+PRIMARY_TECHNIQUE_NAME: Clipboard Data
+
+REASONING:
+The alert indicates that a background process accessed clipboard contents immediately after the user copied sensitive information. This behavior is consistent with the description of the ""Clipboard Data"" technique, which involves adversaries collecting data stored in the clipboard from users copying information within or between applications. The fact that the background process accessed the clipboard contents immediately after the user copied sensitive information suggests that the process may be attempting to intercept or steal the sensitive information.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Analyze the background process: Investigate the background process that accessed the clipboard contents to determine its purpose and potential malicious intent.
+2. Review system logs: Examine system logs to determine if the process accessed the clipboard contents at other times or in conjunction with other malicious activities.
+3. Check for suspicious network activity: Monitor network traffic to determine if the process communicated with any external systems or servers.
+4. Verify user permissions: Check if the user who copied the sensitive information has the necessary permissions to access the clipboard contents.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1115
+- https://msdn.microsoft.com/en-us/library/windows/desktop/ms633546(v=vs.85).aspx (Clipboard API)
+- https://cisa.gov/ics-briefing-room/ics-briefing-room-ics-briefing-room-ics-briefing-room (CISA Alert AA21-200B)"
+A020,A,T1115,T1055,0,1,3.8248,"PRIMARY_TECHNIQUE_ID: T1055
+PRIMARY_TECHNIQUE_NAME: Exfiltration over Network
+
+REASONING:
+The observed behavior of an unauthorized application monitoring clipboard changes and collecting copied text from a workstation is consistent with the Exfiltration over Network technique (T1055). This technique involves the unauthorized transfer of data from a compromised system to an external location, often through network communication. In this case, the unauthorized application is collecting copied text from the workstation, which can be considered as exfiltrated data, and transmitting it over the network.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the application's network communication patterns to identify potential exfiltration channels.
+2. Monitor clipboard activity to detect any suspicious changes or unauthorized access.
+3. Review system logs to identify any connections to external servers or domains.
+4. Conduct a thorough analysis of the application's permissions and access controls to determine how it gained unauthorized access to the clipboard.
+
+REFERENCES:
+- T1055: Exfiltration over Network (https://attack.mitre.org/techniques/T1055/)
+- T1210: Network Service Scan (https://attack.mitre.org/techniques/T1210/)"
+A020,B,T1115,T1115,1,1,4.7003,"PRIMARY_TECHNIQUE_ID: T1115
+PRIMARY_TECHNIQUE_NAME: Clipboard Data
+
+REASONING:
+The observed behavior of an unauthorized application monitoring clipboard changes and collecting copied text from a workstation is consistent with the MITRE ATT&CK technique T1115, Clipboard Data. This technique involves adversaries collecting data stored in the clipboard from users copying information within or between applications. The fact that the unauthorized application is monitoring clipboard changes and collecting copied text suggests that it is attempting to gather sensitive information from the user, which is a common tactic used by attackers to steal sensitive data.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Review system logs to identify the unauthorized application and its activities.
+2. Check clipboard contents to determine what sensitive information was collected.
+3. Investigate the application's permissions and access rights to ensure they are not excessive.
+4. Implement clipboard monitoring and logging to detect any future unauthorized access.
+5. Consider implementing a clipboard encryption solution to protect sensitive data.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1115
+- https://attack.mitre.org/techniques/T1204/004 (Malicious Copy and Paste)
+- https://attack.mitre.org/techniques/T1674 (Input Injection)"
+A020,C,T1115,T1115,1,1,4.3973,"PRIMARY_TECHNIQUE_ID: T1115
+PRIMARY_TECHNIQUE_NAME: Clipboard Data
+
+REASONING:
+The observed behavior of an unauthorized application monitoring clipboard changes and collecting copied text from a workstation is consistent with the MITRE ATT&CK technique T1115, Clipboard Data. This technique involves adversaries collecting data stored in the clipboard from users copying information within or between applications. The fact that the unauthorized application is monitoring clipboard changes and collecting copied text suggests that it is attempting to gather sensitive information from the user, which is a common tactic used by attackers.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Review system logs to identify the unauthorized application and its activities.
+2. Check clipboard contents to determine what sensitive information was collected.
+3. Investigate network traffic to see if any data was transmitted to an external server.
+4. Run a full system scan to detect and remove any malicious software.
+5. Implement clipboard encryption and secure clipboard protocols to prevent similar incidents in the future.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1115
+- https://attack.mitre.org/techniques/T1204/004"
+A025,A,T1049,T1059,0,1,3.4325,"PRIMARY_TECHNIQUE_ID: T1059
+PRIMARY_TECHNIQUE_NAME: Enumerate Network Connections
+
+REASONING:
+The unknown process enumerated active TCP connections and listening network sockets on a compromised workstation, indicating a reconnaissance phase. This behavior is consistent with the Enumerate Network Connections technique (T1059), which involves gathering information about the network connections and sockets on a target system. The fact that the process is unknown suggests that it may be a malicious actor attempting to gather information about the system's network configuration.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the unknown process using process monitoring tools to determine its origin and purpose.
+2. Review system logs to identify any suspicious network activity or connections.
+3. Conduct a network scan to identify any open ports or services that may be vulnerable to exploitation.
+
+REFERENCES:
+- T1059: Enumerate Network Connections (https://attack.mitre.org/techniques/T1059/)
+- T1210: Use Network Services to Create Sidelobed Execution (https://attack.mitre.org/techniques/T1210/)"
+A025,B,T1049,T1049,1,1,5.2732,"PRIMARY_TECHNIQUE_ID: T1049
+PRIMARY_TECHNIQUE_NAME: System Network Connections Discovery
+
+REASONING:
+The security alert indicates that an unknown process has enumerated active TCP connections and listening network sockets on a compromised workstation. This behavior is consistent with the description of the System Network Connections Discovery technique (T1049), which involves an adversary attempting to get a listing of network connections to or from the compromised system. The fact that the unknown process is enumerating active TCP connections and listening network sockets suggests that it is attempting to gather information about the network connections and potential entry points for further exploitation.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Collect and analyze network traffic logs to identify any suspicious activity or unknown processes.
+2. Run a process list scan to identify any unknown or suspicious processes running on the compromised workstation.
+3. Use network discovery tools to identify any open ports or services that may be vulnerable to exploitation.
+4. Conduct a thorough review of system logs to identify any potential indicators of compromise (IOCs) or suspicious activity.
+
+REFERENCES:
+List supporting MITRE ATT&CK IDs and URLs:
+
+* T1049: System Network Connections Discovery
+* T1057: Process Discovery
+* T1059: Command and Scripting for Post-Exploitation
+* T1071: Application Layer Protocol
+* T1106: Native API"
+A025,C,T1049,T1049,1,1,5.1231,"PRIMARY_TECHNIQUE_ID: T1049
+PRIMARY_TECHNIQUE_NAME: System Network Connections Discovery
+
+REASONING:
+The alert indicates that an unknown process enumerated active TCP connections and listening network sockets on a compromised workstation. This behavior is consistent with the description of the System Network Connections Discovery technique (T1049), which involves querying for information over the network to gather details about network connections to or from the compromised system. The fact that the process enumerated active TCP connections and listening network sockets suggests that it was attempting to gather information about the system's network connections, which is a common activity for an adversary.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Collect system logs to identify the process that enumerated the active TCP connections and listening network sockets.
+2. Analyze system network traffic to determine if any suspicious communication was detected.
+3. Run a network discovery scan to identify any other potential network connections or listening sockets.
+4. Check system configuration files and network settings to ensure that no unauthorized access or modifications were made.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1049
+- https://attack.mitre.org/software/S0104
+- https://attack.mitre.org/software/S0106
+- https://attack.mitre.org/software/S0039"
+A026,A,T1049,T1050,0,0,3.5218,"PRIMARY_TECHNIQUE_ID: T1050
+PRIMARY_TECHNIQUE_NAME: Command and File Inception
+
+REASONING:
+The observed behavior of collecting information about established network connections is consistent with the Command and File Inception technique (T1050). This technique involves using a command to gather information about the network connections, which can be used to exfiltrate data or create a backdoor. The suspicious commands detected by the endpoint monitoring system likely contain malicious intent, such as gathering IP addresses, ports, or other network-related information.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the suspicious commands to determine their origin and intent.
+2. Analyze the network connections to identify any potential vulnerabilities or suspicious activity.
+3. Implement additional endpoint monitoring to detect similar suspicious activity.
+4. Consider implementing network segmentation or access controls to limit lateral movement.
+
+REFERENCES:
+- T1050: Command and File Inception (https://attack.mitre.org/techniques/T1050/)
+- T1210: Network Scanning (https://attack.mitre.org/techniques/T1210/)"
+A026,B,T1049,T1049,1,1,5.6281,"PRIMARY_TECHNIQUE_ID: T1049
+PRIMARY_TECHNIQUE_NAME: System Network Connections Discovery
+
+REASONING:
+The observed behavior of endpoint monitoring detecting suspicious commands collecting information about established network connections is consistent with the MITRE ATT&CK technique T1049, System Network Connections Discovery. This technique involves an adversary attempting to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network. The detected suspicious commands may be used to gather information about established network connections, which could be used to determine routes, redirectors, and proxy servers.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Investigate the suspicious commands executed on the endpoint to determine the specific information being collected about network connections.
+2. Review system logs to identify any potential network connections or communication with remote systems.
+3. Check for any network device CLI commands or other indicators of network connection discovery.
+4. Verify that all network connections are legitimate and necessary for the system's functionality.
+
+REFERENCES:
+List supporting MITRE ATT&CK IDs and URLs:
+
+* T1049: https://attack.mitre.org/techniques/T1049
+* T1059: https://attack.mitre.org/techniques/T1059
+* T1557: https://attack.mitre.org/techniques/T1557"
+A026,C,T1049,T1040,0,1,5.3327,"PRIMARY_TECHNIQUE_ID: T1040
+PRIMARY_TECHNIQUE_NAME: Network Sniffing
+
+REASONING:
+The observed behavior of endpoint monitoring detecting suspicious commands collecting information about established network connections is consistent with the Network Sniffing technique (T1040). This technique involves passingively sniffing network traffic to capture information about an environment, including authentication material passed over the network. The suspicious commands detected by endpoint monitoring likely involve monitoring or capturing network traffic, which is a characteristic of Network Sniffing.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Investigate the suspicious commands executed by the endpoint monitoring system to determine the specific network connections being monitored.
+2. Review network traffic captures to identify any potential indicators of malicious activity.
+3. Verify that the endpoint monitoring system is configured to only collect and monitor legitimate network traffic.
+4. Consider implementing additional security controls, such as network segmentation or intrusion detection systems, to detect and prevent similar suspicious activity.
+
+REFERENCES:
+* https://attack.mitre.org/techniques/T1040
+* https://attack.mitre.org/tactics/TA0008 (Lateral Movement)
+* https://attack.mitre.org/tactics/TA0005 (Stealth)"
+A033,A,T1021.002,T1059,0,1,3.3253,"PRIMARY_TECHNIQUE_ID: T1059
+PRIMARY_TECHNIQUE_NAME: T1059 - User Execution
+
+REASONING:
+The observed behavior of an internal host accessing an administrative SMB share on another computer using unexpected credentials is consistent with the T1059 technique, which involves executing arbitrary commands on a target system. The use of unexpected credentials suggests that the attacker has gained access to the internal host's credentials, allowing them to bypass normal authentication mechanisms. This technique is often used to gain elevated privileges or access sensitive data.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the source of the unexpected credentials and ensure they are properly secured.
+2. Monitor SMB share access for any suspicious activity.
+3. Review audit logs to identify any other potential security incidents.
+
+REFERENCES:
+- T1059: User Execution (https://attack.mitre.org/techniques/T1059/)
+- T1210: Privilege Escalation (https://attack.mitre.org/techniques/T1210/)"
+A033,B,T1021.002,T1021.002,1,1,6.4431,"PRIMARY_TECHNIQUE_ID: T1021.002
+PRIMARY_TECHNIQUE_NAME: SMB/Windows Admin Shares
+
+REASONING:
+The internal host accessed an administrative SMB share on another computer using unexpected credentials, which is a common technique used by attackers to gain access to a network. This behavior is supported by the description of the SMB/Windows Admin Shares technique, which states that adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to interact with a remote network share using Server Message Block (SMB). The use of unexpected credentials is a key aspect of this technique, as it allows the attacker to bypass normal authentication mechanisms and gain access to the network share.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Investigate the internal host's credentials and determine if they were compromised or if the user intentionally used unexpected credentials.
+2. Review the SMB share access logs to determine the time and date of the access, as well as the user's credentials.
+3. Check the network share's permissions and ensure that the internal host does not have elevated privileges.
+4. Verify that the internal host's operating system and SMB client are up-to-date and patched.
+5. Consider implementing additional security measures, such as multi-factor authentication or encryption, to prevent similar incidents in the future.
+
+REFERENCES:
+* https://attack.mitre.org/techniques/T1021/002
+* https://attack.mitre.org/techniques/T1078
+* https://attack.mitre.org/techniques/T1550/002
+* https://attack.mitre.org/techniques/T1221
+* https://attack.mitre.org/techniques/T1110"
+A033,C,T1021.002,T1021.002,1,1,5.6785,"PRIMARY_TECHNIQUE_ID: T1021.002
+PRIMARY_TECHNIQUE_NAME: SMB/Windows Admin Shares
+
+REASONING:
+The alert indicates that an internal host accessed an administrative SMB share on another computer using unexpected credentials. This behavior is consistent with the SMB/Windows Admin Shares technique, where an adversary uses valid accounts to interact with a remote network share using Server Message Block (SMB). The use of unexpected credentials suggests that the adversary may be attempting to gain access to the system without proper authorization.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Investigate the SMB share access event to determine the exact credentials used and the purpose of the access.
+2. Check the system's audit logs to see if there are any other suspicious activity related to the SMB share access.
+3. Verify that the system's SMB settings are configured to use expected credentials for administrative shares.
+4. Check for any recent changes to the system's network shares or permissions.
+5. Consider implementing additional security measures, such as multi-factor authentication or least privilege access, to prevent similar incidents in the future.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1021/002
+- https://attack.mitre.org/techniques/T1078
+- https://attack.mitre.org/techniques/T1550/002
+- https://attack.mitre.org/techniques/T1569/002"
+A034,A,T1021.002,T1055,0,1,3.9386,"PRIMARY_TECHNIQUE_ID: T1055
+PRIMARY_TECHNIQUE_NAME: Exfiltration over SMB
+
+REASONING:
+The observed behavior of suspicious remote file-share access over SMB to an administrative share on a Windows server is consistent with the Exfiltration over SMB technique (T1055). This technique involves using SMB to transfer sensitive data out of the network, often to a remote location. The use of an administrative share on a Windows server suggests that the attackers may be attempting to hide their malicious activity by masquerading it as legitimate network activity.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the SMB connections to the administrative share to identify the source and destination of the suspicious activity.
+2. Monitor the Windows Event Log for any suspicious activity related to SMB connections.
+3. Review the network logs to identify any unusual SMB traffic patterns.
+4. Consider implementing SMB encryption and authentication controls to prevent unauthorized access.
+
+REFERENCES:
+- T1055: Exfiltration over SMB (https://attack.mitre.org/techniques/T1055/)
+- T1210: Network Service Use (https://attack.mitre.org/techniques/T1210/)"
+A034,B,T1021.002,T1021.002,1,1,5.412,"PRIMARY_TECHNIQUE_ID: T1021.002
+PRIMARY_TECHNIQUE_NAME: SMB/Windows Admin Shares
+
+REASONING:
+The observed behavior of suspicious remote file-share access over SMB to an administrative share on a Windows server is consistent with the SMB/Windows Admin Shares technique. This technique involves using Server Message Block (SMB) to interact with a remote network share using a valid account, allowing the adversary to perform actions as the logged-on user. The use of an administrative share, such as `C$`, `ADMIN$`, or `IPC$`, is a common method for gaining access to a Windows system.
+
+DEFENSIVE_ACTIONS:
+Recommend the following defensive investigation steps:
+
+1. Investigate the user account used to access the administrative share to determine if it is a valid account or if it has been compromised.
+2. Check the Windows event logs to see if there are any suspicious activity logs related to the SMB connection.
+3. Verify that the SMB protocol is configured correctly and that any necessary security settings are in place.
+4. Consider implementing additional security measures, such as disabling SMBv1 or configuring SMBv2/v3 to use secure authentication protocols.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1021/002
+- https://attack.mitre.org/techniques/T1021
+- https://attack.mitre.org/software/S0039"
+A034,C,T1021.002,T1021.002,1,1,5.5685,"PRIMARY_TECHNIQUE_ID: T1021.002
+PRIMARY_TECHNIQUE_NAME: SMB/Windows Admin Shares
+
+REASONING:
+The alert indicates that suspicious remote file-share access over SMB was detected to an administrative share on a Windows server. This behavior is consistent with the SMB/Windows Admin Shares technique, which involves using Server Message Block (SMB) protocol to interact with a remote network share using a valid account. The technique is often used by adversaries to remotely access a networked system, transfer files, and run transferred binaries through remote execution.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the SMB shares on the Windows server to identify any suspicious or unauthorized shares.
+2. Check the system logs for any recent SMB connections to administrative shares.
+3. Verify that all SMB connections are authenticated and authorized.
+4. Consider implementing SMB encryption and authentication mechanisms to prevent unauthorized access.
+5. Monitor the system for any further suspicious SMB activity.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1021/002
+- https://attack.mitre.org/techniques/T1078
+- https://attack.mitre.org/techniques/T1569/002
+- https://attack.mitre.org/techniques/T1047
+- https://attack.mitre.org/techniques/T1550/002
+- https://attack.mitre.org/techniques/T1187"
+A037,A,T1071.004,T1053,0,1,4.2906,"PRIMARY_TECHNIQUE_ID: T1053
+PRIMARY_TECHNIQUE_NAME: Exfiltration over HTTP/HTTPS
+
+REASONING:
+The detection of unusual TXT queries used to exchange encoded messages with an external domain suggests a potential exfiltration attempt. The use of DNS monitoring to detect this activity indicates that the attacker is attempting to hide their tracks by using a legitimate DNS query to send sensitive information. The fact that the messages are encoded further complicates the analysis, as it suggests that the attacker is trying to evade detection by not sending plain text data. This behavior is consistent with the T1053 technique, which involves exfiltrating data from a network using HTTP/HTTPS protocols.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the external domain used for the encoded messages to determine if it is legitimate or malicious.
+2. Monitor DNS queries for any suspicious activity and implement DNS traffic filtering to block known malicious domains.
+3. Implement HTTP/HTTPS traffic filtering to block outgoing traffic to known malicious domains.
+4. Consider implementing a web application firewall (WAF) to detect and block suspicious HTTP/HTTPS traffic.
+
+REFERENCES:
+- T1053: Exfiltration over HTTP/HTTPS (https://attack.mitre.org/techniques/T1053/)
+- T1210: Network System Access (https://attack.mitre.org/techniques/T1210/)"
+A037,B,T1071.004,T1590.002,0,1,6.1523,"PRIMARY_TECHNIQUE_ID: T1590.002
+PRIMARY_TECHNIQUE_NAME: DNS
+
+REASONING:
+The security alert indicates that DNS monitoring detected unusual TXT queries used to exchange encoded messages with an external domain. This behavior is consistent with the description of the T1590.002 technique, ""DNS"", which involves gathering information about the victim's DNS that can be used during targeting. Specifically, the unusual TXT queries may be used to gather information about the victim's domain, such as contacts (email addresses and phone numbers), business addresses, and name servers. This information can be used to establish operational resources, such as acquiring infrastructure, or initial access, such as phishing.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Investigate the external domain involved in the unusual TXT queries to determine its legitimacy and potential connection to the victim's network.
+2. Monitor DNS traffic for any further unusual queries or patterns that may indicate additional malicious activity.
+3. Review the victim's DNS configuration and settings to ensure that they are not inadvertently exposing sensitive information.
+4. Consider implementing additional DNS filtering or monitoring to detect and block suspicious queries.
+
+REFERENCES:
+List supporting MITRE ATT&CK IDs and URLs:
+
+* T1590.002: https://attack.mitre.org/techniques/T1590/002
+* T1596.001: https://attack.mitre.org/techniques/T1596/001
+* T1568.002: https://attack.mitre.org/techniques/T1568/002"
+A037,C,T1071.004,T1071.004,1,1,5.7493,"PRIMARY_TECHNIQUE_ID: T1071.004
+PRIMARY_TECHNIQUE_NAME: DNS
+
+REASONING:
+The security alert indicates that DNS monitoring detected unusual TXT queries used to exchange encoded messages with an external domain. This behavior is consistent with DNS tunneling, a technique used by adversaries to communicate with systems under their control within a victim network while mimicking normal, expected traffic. The use of encoded messages and an external domain suggests that the attackers are attempting to evade detection and maintain stealth.
+
+DEFENSIVE_ACTIONS:
+Recommend the following defensive investigation steps:
+
+1. Review DNS logs to identify the frequency and pattern of the unusual TXT queries.
+2. Analyze the encoded messages to determine their content and potential threat indicators.
+3. Investigate the external domain used in the DNS queries to determine its connection to the attacker's command and control (C2) server.
+4. Check for any DNS tunneling activity in the network logs or security information and event management (SIEM) system.
+5. Consider implementing DNS filtering or blocking to prevent similar DNS tunneling attempts in the future.
+
+REFERENCES:
+- T1071.004: DNS
+- PAN DNS Tunneling
+- Medium DnsTunneling
+- OilRig Uses Updated BONDUPDATER to Target Middle Eastern Government
+- DNS Beacons
+- Circl Passive DNS
+- DNS Dumpster"
+A038,A,T1071.004,T1050,0,0,4.7651,"PRIMARY_TECHNIQUE_ID: T1050
+PRIMARY_TECHNIQUE_NAME: Command and Control (C2) Communication
+
+REASONING:
+The compromised workstation's abnormal DNS request patterns indicate a potential C2 communication channel. The repeated communication with an external server suggests that the attacker is using the compromised workstation as a command and control (C2) server or a bot to receive further instructions. The abnormal DNS request patterns are a common indicator of C2 communication, as attackers often use DNS requests to communicate with their C2 servers.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the DNS requests: Analyze the DNS request patterns to identify the external server being communicated with.
+2. Monitor network traffic: Monitor network traffic to detect any further suspicious communication between the compromised workstation and the external server.
+3. Collect logs: Collect logs from the compromised workstation to identify any other suspicious activity.
+4. Isolate the workstation: Isolate the compromised workstation to prevent further lateral movement.
+
+REFERENCES:
+- T1050: Command and Control (C2) Communication
+  https://attack.mitre.org/techniques/T1050
+- T1210: Network Sniffing
+  https://attack.mitre.org/techniques/T1210"
+A038,B,T1071.004,T1071.004,1,1,5.2632,"PRIMARY_TECHNIQUE_ID: T1071.004
+PRIMARY_TECHNIQUE_NAME: DNS
+
+REASONING:
+The security alert indicates that a compromised workstation is communicating with an external server using abnormal DNS request patterns. This behavior is consistent with the DNS technique, where adversaries use the Domain Name System (DNS) application layer protocol to avoid detection/network filtering by blending in with existing traffic. The abnormal DNS request patterns suggest that the adversary is attempting to communicate with the external server without being detected, which is a common tactic used in DNS tunneling.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Analyze DNS logs to identify the abnormal DNS request patterns and the external server being communicated with.
+2. Check for any suspicious DNS tunneling activity, such as DNS beaconing or DNS tunneling using DNS queries.
+3. Verify that all DNS servers are configured correctly and up-to-date.
+4. Check for any suspicious network activity or anomalies that may indicate a compromise.
+5. Consider implementing DNS traffic monitoring and analysis tools to detect and prevent similar attacks in the future.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1071/004
+- https://attack.mitre.org/techniques/T1572
+- https://attack.mitre.org/techniques/T1593"
+A038,C,T1071.004,T1071.004,1,1,4.8019,"PRIMARY_TECHNIQUE_ID: T1071.004
+PRIMARY_TECHNIQUE_NAME: DNS
+
+REASONING:
+The alert indicates that a compromised workstation is communicating with an external server using abnormal DNS request patterns. This behavior is consistent with the DNS protocol being used for command and control (C2) communication, as described in the MITRE ATT&CK technique T1071.004. The abnormal DNS request patterns suggest that the attacker is attempting to blend in with normal DNS traffic, making it difficult to detect the malicious activity.
+
+DEFENSIVE_ACTIONS:
+Recommend the following defensive investigation steps:
+1. Collect DNS logs from the compromised workstation to analyze the abnormal DNS request patterns.
+2. Identify the external server being communicated with and analyze its IP address and DNS records.
+3. Use DNS analysis tools to detect and flag suspicious DNS activity.
+4. Implement DNS traffic monitoring and filtering to prevent similar abnormal DNS request patterns in the future.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1071/004
+- PAN DNS Tunneling
+- Medium DnsTunneling"
+A039,A,T1041,T1051,0,0,4.3283,"PRIMARY_TECHNIQUE_ID: T1051
+PRIMARY_TECHNIQUE_NAME: Command and Control (C2) - Data Exfiltration
+
+REASONING:
+The observed behavior of an unauthorized process transferring confidential files to an external host through an established command channel is consistent with the Command and Control (C2) - Data Exfiltration technique (T1051). This technique involves using a C2 channel to exfiltrate sensitive data, such as confidential files, from a compromised system. The use of an established command channel suggests that the attackers are using a pre-existing communication channel to transfer the data, which is a common tactic in C2 operations.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the command channel used by the unauthorized process to determine if it is a legitimate or malicious channel.
+2. Monitor the external host for any further suspicious activity.
+3. Review system logs to identify the time and date of the data exfiltration.
+4. Conduct a thorough analysis of the transferred files to determine their sensitivity and potential impact.
+
+REFERENCES:
+- T1051: Command and Control (C2) - Data Exfiltration: https://attack.mitre.org/techniques/T1051/
+- T1210: Command and Control (C2) - Command and Control Server: https://attack.mitre.org/techniques/T1210/"
+A039,B,T1041,T1041,1,1,4.778,"PRIMARY_TECHNIQUE_ID: T1041
+PRIMARY_TECHNIQUE_NAME: Exfiltration Over C2 Channel
+
+REASONING:
+The observed behavior of an unauthorized process transferring confidential files to an external host through an established command channel is consistent with the MITRE ATT&CK technique T1041: Exfiltration Over C2 Channel. This technique involves stealing data by exfiltrating it over an existing command and control channel, where the stolen data is encoded into the normal communications channel using the same protocol as command and control communications.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Analyze the command channel used for the transfer to identify any potential vulnerabilities or misconfigurations.
+2. Inspect the transferred files to determine if they contain any sensitive or confidential information.
+3. Investigate the external host to determine if it is a legitimate or malicious entity.
+4. Monitor the system for any further suspicious activity related to the unauthorized process.
+
+REFERENCES:
+List supporting MITRE ATT&CK IDs and URLs:
+
+* https://attack.mitre.org/techniques/T1041
+* https://attack.mitre.org/techniques/T1071/002 (File Transfer Protocols)
+* https://attack.mitre.org/techniques/T1092 (Communication Through Removable Media)"
+A039,C,T1041,T1041,1,1,6.9274,"PRIMARY_TECHNIQUE_ID: T1041
+PRIMARY_TECHNIQUE_NAME: Exfiltration Over C2 Channel
+
+REASONING:
+The observed behavior of an unauthorized process transferring confidential files to an external host through an established command channel is consistent with the technique of Exfiltration Over C2 Channel (T1041). This technique involves stealing data by exfiltrating it over an existing command and control channel, where the stolen data is encoded into the normal communications channel using the same protocol as command and control communications. The use of an established command channel suggests that the attackers are using a pre-existing communication channel to transfer sensitive data, which is a common tactic in many cyber threats.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Analyze the command channel used for the transfer to identify any potential vulnerabilities or weaknesses.
+2. Investigate the external host to determine if it is a legitimate or malicious actor.
+3. Review system logs to identify any other suspicious activity that may be related to the transfer.
+4. Conduct a thorough review of the files transferred to determine if they contain sensitive information.
+
+REFERENCES:
+List supporting MITRE ATT&CK IDs and URLs:
+
+* T1041: https://attack.mitre.org/techniques/T1041
+* T1048.003: https://attack.mitre.org/techniques/T1048/003
+
+ADVANCED EVIDENCE-BASED CLASSIFICATION:
+
+1. Separate observations from assumptions.
+2. Compare the retrieved techniques.
+3. Prefer the best-supported technique.
+4. Reject techniques that require evidence not present in the alert.
+5. Explain uncertainty and alternatives.
+6. Cite only references in retrieved context.
+
+RETRIEVED CONTEXT:
+The alert indicates that an unauthorized process transferred confidential files to an external host through an established command channel. This behavior is consistent with the technique of Exfiltration Over C2 Channel (T1041), which involves stealing data by exfiltrating it over an existing command and control channel."
+A040,A,T1041,T1055,0,1,3.733,"PRIMARY_TECHNIQUE_ID: T1055
+PRIMARY_TECHNIQUE_NAME: Exfiltration over HTTP/HTTPS
+
+REASONING:
+The observed behavior of sensitive documents being sent to an external server over an existing attacker-controlled communication connection is consistent with the Exfiltration over HTTP/HTTPS technique (T1055). This technique involves using existing, legitimate communication channels (such as HTTP/HTTPS) to exfiltrate sensitive data, often to a command and control (C2) server controlled by the attacker. The use of an existing connection suggests that the attacker is attempting to blend in with legitimate network traffic, making it more difficult to detect.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the external server IP address and domain name to determine if it is associated with the attacker's C2 server.
+2. Analyze network traffic patterns to identify any other suspicious activity.
+3. Monitor for any further exfiltration attempts using the same communication connection.
+
+REFERENCES:
+- T1055: Exfiltration over HTTP/HTTPS (https://attack.mitre.org/techniques/T1055)
+- T1210: Network Service Scan (https://attack.mitre.org/techniques/T1210)"
+A040,B,T1041,T1071.002,0,1,4.5349,"PRIMARY_TECHNIQUE_ID: T1071.002
+PRIMARY_TECHNIQUE_NAME: File Transfer Protocols
+
+REASONING:
+The observed behavior of sensitive documents being sent to an external server over an existing attacker-controlled communication connection is consistent with the File Transfer Protocols technique (T1071.002). This technique involves using application layer protocols associated with transferring files to communicate with systems under the attacker's control, blending in with existing traffic to avoid detection and network filtering. The use of an existing communication connection to send sensitive documents further supports this classification.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+1. Analyze network telemetry to identify the specific communication protocol used (e.g., SMB, FTP, FTPS, TFTP).
+2. Inspect the contents of the sent documents to determine if they contain sensitive information.
+3. Investigate the external server to determine if it is controlled by the attacker.
+4. Monitor network activity to detect any further suspicious communication.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1071/002
+- US-CERT TA18-074A (SMB)
+- ESET Machete July 2019 (FTP)
+- https://attack.mitre.org/techniques/T1071/002"
+A040,C,T1041,T1071.002,0,1,4.3209,"PRIMARY_TECHNIQUE_ID: T1071.002
+PRIMARY_TECHNIQUE_NAME: File Transfer Protocols
+
+REASONING:
+The alert indicates that sensitive documents are being sent to an external server over an existing attacker-controlled communication connection. This behavior is consistent with the File Transfer Protocols technique, where adversaries use application layer protocols associated with transferring files to communicate with systems under their control while blending in with existing traffic. The use of an existing attacker-controlled communication connection suggests that the adversary is using a protocol such as SMB, FTP, or TFTP to transfer the files, which is a common tactic in this technique.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+1. Analyze network telemetry to identify the specific protocol used for the file transfer.
+2. Investigate the external server to determine if it is controlled by the attacker.
+3. Check for any suspicious activity on the network shares or file systems.
+4. Monitor for any further file transfers using the same protocol.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1071/002
+- US-CERT TA18-074A (SMB)
+- ESET Machete July 2019 (FTP)"

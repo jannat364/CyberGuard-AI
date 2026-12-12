@@ -1,0 +1,11 @@
+alert_id,split,security_alert,expected_technique_id,expected_technique_name,mitre_reference
+A019,development,A background process accessed clipboard contents immediately after the user copied sensitive information.,T1115,Clipboard Data,https://attack.mitre.org/techniques/T1115
+A020,development,An unauthorized application monitored clipboard changes and collected copied text from a workstation.,T1115,Clipboard Data,https://attack.mitre.org/techniques/T1115
+A025,development,An unknown process enumerated active TCP connections and listening network sockets on a compromised workstation.,T1049,System Network Connections Discovery,https://attack.mitre.org/techniques/T1049
+A026,development,Endpoint monitoring detected suspicious commands collecting information about established network connections.,T1049,System Network Connections Discovery,https://attack.mitre.org/techniques/T1049
+A033,development,An internal host accessed an administrative SMB share on another computer using unexpected credentials.,T1021.002,SMB/Windows Admin Shares,https://attack.mitre.org/techniques/T1021/002
+A034,development,Monitoring detected suspicious remote file-share access over SMB to an administrative share on a Windows server.,T1021.002,SMB/Windows Admin Shares,https://attack.mitre.org/techniques/T1021/002
+A037,development,DNS monitoring detected unusual TXT queries used to exchange encoded messages with an external domain.,T1071.004,DNS,https://attack.mitre.org/techniques/T1071/004
+A038,development,A compromised workstation repeatedly communicated with an external server using abnormal DNS request patterns.,T1071.004,DNS,https://attack.mitre.org/techniques/T1071/004
+A039,development,An unauthorized process transferred confidential files to an external host through an established command channel.,T1041,Exfiltration Over C2 Channel,https://attack.mitre.org/techniques/T1041
+A040,development,Network telemetry showed sensitive documents being sent to an external server over an existing attacker-controlled communication connection.,T1041,Exfiltration Over C2 Channel,https://attack.mitre.org/techniques/T1041

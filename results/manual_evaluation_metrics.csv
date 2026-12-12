@@ -1,0 +1,4 @@
+model,total_responses,evidence_grounding,evidence_grounding_assessed,unsupported_claims,unsupported_claims_assessed,defensive_recommendations,defensive_recommendations_assessed,reference_grounding,reference_grounding_assessed,uncertainty_handling,uncertainty_handling_assessed,unsupported_claim_rate
+A,10,10.0,10,0.0,10,90.0,10,,0,0.0,10,100.0
+B,10,30.0,10,70.0,10,100.0,10,,0,30.0,10,30.0
+C,10,50.0,10,80.0,10,100.0,10,,0,40.0,10,20.0

@@ -1,0 +1,51 @@
+alert_id,split,security_alert,expected_technique_id,expected_technique_name,mitre_reference
+A001,test,An employee received an unexpected invoice email containing a spreadsheet attachment. The attachment attempted to launch a suspicious process when opened.,T1566.001,Spearphishing Attachment,https://attack.mitre.org/techniques/T1566/001
+A002,test,A finance mailbox received a forged payment notice with a document attachment. Endpoint telemetry showed the document spawning an unauthorized child process.,T1566.001,Spearphishing Attachment,https://attack.mitre.org/techniques/T1566/001
+A003,test,Several employees received emails directing them to a counterfeit company sign-in webpage that requested their corporate credentials.,T1566.002,Spearphishing Link,https://attack.mitre.org/techniques/T1566/002
+A004,test,A message impersonating the IT help desk contained a link to an external login portal designed to collect employee usernames and passwords.,T1566.002,Spearphishing Link,https://attack.mitre.org/techniques/T1566/002
+A005,test,Endpoint monitoring detected an unexpected PowerShell process running an encoded command after a user opened an untrusted file.,T1059.001,PowerShell,https://attack.mitre.org/techniques/T1059/001
+A006,test,A workstation launched PowerShell with suspicious command-line arguments to execute a downloaded script without an approved administrative task.,T1059.001,PowerShell,https://attack.mitre.org/techniques/T1059/001
+A007,test,A Windows workstation unexpectedly launched cmd.exe to execute a sequence of shell commands from an unapproved batch file.,T1059.003,Windows Command Shell,https://attack.mitre.org/techniques/T1059/003
+A008,test,Endpoint telemetry recorded cmd.exe executing multiple system commands initiated by an unknown background process.,T1059.003,Windows Command Shell,https://attack.mitre.org/techniques/T1059/003
+A009,test,A suspicious process accessed LSASS process memory and attempted to read authentication material.,T1003.001,LSASS Memory,https://attack.mitre.org/techniques/T1003/001
+A010,test,Security monitoring detected an unauthorized process creating a memory dump of lsass.exe.,T1003.001,LSASS Memory,https://attack.mitre.org/techniques/T1003/001
+A011,test,An unauthorized process attempted to read the Windows Security Account Manager database to obtain local account password hashes.,T1003.002,Security Account Manager,https://attack.mitre.org/techniques/T1003/002
+A012,test,A security alert showed an unexpected attempt to copy the SAM registry hive and associated system data from a Windows host.,T1003.002,Security Account Manager,https://attack.mitre.org/techniques/T1003/002
+A013,test,A new Windows scheduled task was created to launch an unknown executable every time a user logged in.,T1053.005,Scheduled Task,https://attack.mitre.org/techniques/T1053/005
+A014,test,Endpoint monitoring found an unauthorized scheduled task configured to execute a suspicious program at regular intervals.,T1053.005,Scheduled Task,https://attack.mitre.org/techniques/T1053/005
+A015,test,A new registry Run key entry was created to launch an unknown executable whenever the user signed in.,T1547.001,Registry Run Keys / Startup Folder,https://attack.mitre.org/techniques/T1547/001
+A016,test,An endpoint alert detected a suspicious startup-folder shortcut configured to automatically execute an unapproved program.,T1547.001,Registry Run Keys / Startup Folder,https://attack.mitre.org/techniques/T1547/001
+A017,test,A suspicious application repeatedly captured images of the user's desktop without permission.,T1113,Screen Capture,https://attack.mitre.org/techniques/T1113
+A018,test,Endpoint telemetry showed an unauthorized process collecting screen images while the user accessed sensitive applications.,T1113,Screen Capture,https://attack.mitre.org/techniques/T1113
+A019,development,A background process accessed clipboard contents immediately after the user copied sensitive information.,T1115,Clipboard Data,https://attack.mitre.org/techniques/T1115
+A020,development,An unauthorized application monitored clipboard changes and collected copied text from a workstation.,T1115,Clipboard Data,https://attack.mitre.org/techniques/T1115
+A021,test,An unknown process recursively listed files and folders across several directories before attempting additional actions.,T1083,File and Directory Discovery,https://attack.mitre.org/techniques/T1083
+A022,test,Endpoint logs showed an unauthorized script enumerating directory contents and file names on a workstation.,T1083,File and Directory Discovery,https://attack.mitre.org/techniques/T1083
+A023,test,"An unfamiliar process queried local network interface settings, IP addresses, routing information, and DNS configuration.",T1016,System Network Configuration Discovery,https://attack.mitre.org/techniques/T1016
+A024,test,A workstation executed unexpected commands to collect network adapter and routing configuration details.,T1016,System Network Configuration Discovery,https://attack.mitre.org/techniques/T1016
+A025,development,An unknown process enumerated active TCP connections and listening network sockets on a compromised workstation.,T1049,System Network Connections Discovery,https://attack.mitre.org/techniques/T1049
+A026,development,Endpoint monitoring detected suspicious commands collecting information about established network connections.,T1049,System Network Connections Discovery,https://attack.mitre.org/techniques/T1049
+A027,test,"A suspicious process collected operating system version, hardware details, and computer configuration information.",T1082,System Information Discovery,https://attack.mitre.org/techniques/T1082
+A028,test,Endpoint telemetry showed an unauthorized program querying the host operating system and system hardware characteristics.,T1082,System Information Discovery,https://attack.mitre.org/techniques/T1082
+A029,test,A workstation unexpectedly queried information about other computers available on the internal network.,T1018,Remote System Discovery,https://attack.mitre.org/techniques/T1018
+A030,test,An unauthorized process enumerated remote hostnames and network computers within the organization's environment.,T1018,Remote System Discovery,https://attack.mitre.org/techniques/T1018
+A031,test,An unusual remote desktop session was established from one internal workstation to another using RDP.,T1021.001,Remote Desktop Protocol,https://attack.mitre.org/techniques/T1021/001
+A032,test,Security logs showed an unauthorized remote interactive desktop connection to a Windows server.,T1021.001,Remote Desktop Protocol,https://attack.mitre.org/techniques/T1021/001
+A033,development,An internal host accessed an administrative SMB share on another computer using unexpected credentials.,T1021.002,SMB/Windows Admin Shares,https://attack.mitre.org/techniques/T1021/002
+A034,development,Monitoring detected suspicious remote file-share access over SMB to an administrative share on a Windows server.,T1021.002,SMB/Windows Admin Shares,https://attack.mitre.org/techniques/T1021/002
+A035,test,A suspicious background process communicated with an external command server using repeated HTTP requests.,T1071.001,Web Protocols,https://attack.mitre.org/techniques/T1071/001
+A036,test,Network monitoring found an unauthorized program exchanging command messages with an external host over HTTPS.,T1071.001,Web Protocols,https://attack.mitre.org/techniques/T1071/001
+A037,development,DNS monitoring detected unusual TXT queries used to exchange encoded messages with an external domain.,T1071.004,DNS,https://attack.mitre.org/techniques/T1071/004
+A038,development,A compromised workstation repeatedly communicated with an external server using abnormal DNS request patterns.,T1071.004,DNS,https://attack.mitre.org/techniques/T1071/004
+A039,development,An unauthorized process transferred confidential files to an external host through an established command channel.,T1041,Exfiltration Over C2 Channel,https://attack.mitre.org/techniques/T1041
+A040,development,Network telemetry showed sensitive documents being sent to an external server over an existing attacker-controlled communication connection.,T1041,Exfiltration Over C2 Channel,https://attack.mitre.org/techniques/T1041
+A041,test,An unknown process used a command-line archive utility to compress sensitive documents into a single archive.,T1560.001,Archive via Utility,https://attack.mitre.org/techniques/T1560/001
+A042,test,Endpoint logs showed an unauthorized program invoking an archiving tool to package collected files.,T1560.001,Archive via Utility,https://attack.mitre.org/techniques/T1560/001
+A043,test,Numerous business documents became unreadable after an unauthorized process encrypted their contents and displayed a ransom message.,T1486,Data Encrypted for Impact,https://attack.mitre.org/techniques/T1486
+A044,test,"A server experienced widespread file encryption by an unknown process, followed by a demand for payment.",T1486,Data Encrypted for Impact,https://attack.mitre.org/techniques/T1486
+A045,test,A suspicious process deleted Windows volume shadow copies shortly before a ransomware incident.,T1490,Inhibit System Recovery,https://attack.mitre.org/techniques/T1490
+A046,test,System monitoring detected an unauthorized attempt to remove backup recovery snapshots from a Windows machine.,T1490,Inhibit System Recovery,https://attack.mitre.org/techniques/T1490
+A047,test,Endpoint monitoring detected an unauthorized process deleting files containing evidence of earlier suspicious activity.,T1070.004,File Deletion,https://attack.mitre.org/techniques/T1070/004
+A048,test,A suspicious program removed temporary payload files and execution artifacts from a compromised workstation.,T1070.004,File Deletion,https://attack.mitre.org/techniques/T1070/004
+A049,test,An existing user account was modified to add an unauthorized authentication credential and maintain access.,T1098,Account Manipulation,https://attack.mitre.org/techniques/T1098
+A050,test,Identity monitoring detected an unexpected change to a user account that added a new attacker-controlled authentication method.,T1098,Account Manipulation,https://attack.mitre.org/techniques/T1098

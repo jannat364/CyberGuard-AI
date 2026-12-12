@@ -1,0 +1,81 @@
+model,alert_id,expected_id,predicted_id,retrieval_rank,retrieval_hit,correct,error_category
+B,A001,T1566.001,T1566.001,1,1,1,Correct with retrieval
+B,A002,T1566.001,T1137.003,2,1,0,Classification error
+B,A003,T1566.002,T1566,0,0,0,Retrieval-associated error
+B,A004,T1566.002,T1684.001,0,0,0,Retrieval-associated error
+B,A005,T1059.001,T1027.003,0,0,0,Retrieval-associated error
+B,A006,T1059.001,T1059.001,1,1,1,Correct with retrieval
+B,A007,T1059.003,T1059.003,1,1,1,Correct with retrieval
+B,A008,T1059.003,T1059.003,1,1,1,Correct with retrieval
+B,A009,T1003.001,T1003.001,1,1,1,Correct with retrieval
+B,A010,T1003.001,T1003.001,1,1,1,Correct with retrieval
+B,A011,T1003.002,T1003.002,1,1,1,Correct with retrieval
+B,A012,T1003.002,T1003.002,4,1,1,Correct with retrieval
+B,A013,T1053.005,T1547.004,1,1,0,Classification error
+B,A014,T1053.005,T1053.002,3,1,0,Classification error
+B,A015,T1547.001,T1547.001,1,1,1,Correct with retrieval
+B,A016,T1547.001,T1547.009,4,1,0,Classification error
+B,A017,T1113,T1113,2,1,1,Correct with retrieval
+B,A018,T1113,T1113,1,1,1,Correct with retrieval
+B,A021,T1083,T1057,4,1,0,Classification error
+B,A022,T1083,T1216,0,0,0,Retrieval-associated error
+B,A023,T1016,T1016,2,1,1,Correct with retrieval
+B,A024,T1016,T1016,1,1,1,Correct with retrieval
+B,A027,T1082,T1082,4,1,1,Correct with retrieval
+B,A028,T1082,T1652,0,0,0,Retrieval-associated error
+B,A029,T1018,T1018,4,1,1,Correct with retrieval
+B,A030,T1018,T1018,0,0,1,Correct without retrieval hit
+B,A031,T1021.001,T1563.002,2,1,0,Classification error
+B,A032,T1021.001,T1563.002,2,1,0,Classification error
+B,A035,T1071.001,T1071.001,2,1,1,Correct with retrieval
+B,A036,T1071.001,T1071,3,1,0,Classification error
+B,A041,T1560.001,T1027.015,2,1,0,Classification error
+B,A042,T1560.001,T1560.001,2,1,1,Correct with retrieval
+B,A043,T1486,T1486,1,1,1,Correct with retrieval
+B,A044,T1486,T1486,1,1,1,Correct with retrieval
+B,A045,T1490,T1006,0,0,0,Retrieval-associated error
+B,A046,T1490,T1006,1,1,0,Classification error
+B,A047,T1070.004,T1070.004,1,1,1,Correct with retrieval
+B,A048,T1070.004,T1070.004,1,1,1,Correct with retrieval
+B,A049,T1098,T1556,0,0,0,Retrieval-associated error
+B,A050,T1098,T1556,3,1,0,Classification error
+C,A001,T1566.001,T1566.001,1,1,1,Correct with retrieval
+C,A002,T1566.001,T1137.003,2,1,0,Classification error
+C,A003,T1566.002,T1566,0,0,0,Retrieval-associated error
+C,A004,T1566.002,T1684.001,0,0,0,Retrieval-associated error
+C,A005,T1059.001,T1027.003,0,0,0,Retrieval-associated error
+C,A006,T1059.001,T1059.001,1,1,1,Correct with retrieval
+C,A007,T1059.003,T1059.003,1,1,1,Correct with retrieval
+C,A008,T1059.003,T1059.003,1,1,1,Correct with retrieval
+C,A009,T1003.001,T1003.001,1,1,1,Correct with retrieval
+C,A010,T1003.001,T1003.001,1,1,1,Correct with retrieval
+C,A011,T1003.002,T1003.002,1,1,1,Correct with retrieval
+C,A012,T1003.002,T1003,4,1,0,Classification error
+C,A013,T1053.005,T1053.005,1,1,1,Correct with retrieval
+C,A014,T1053.005,T1053.002,3,1,0,Classification error
+C,A015,T1547.001,T1547.001,1,1,1,Correct with retrieval
+C,A016,T1547.001,T1547.009,4,1,0,Classification error
+C,A017,T1113,T1113,2,1,1,Correct with retrieval
+C,A018,T1113,T1113,1,1,1,Correct with retrieval
+C,A021,T1083,T1057,4,1,0,Classification error
+C,A022,T1083,T1216,0,0,0,Retrieval-associated error
+C,A023,T1016,T1016,2,1,1,Correct with retrieval
+C,A024,T1016,T1016,1,1,1,Correct with retrieval
+C,A027,T1082,T1082,4,1,1,Correct with retrieval
+C,A028,T1082,T1007,0,0,0,Retrieval-associated error
+C,A029,T1018,T1018,4,1,1,Correct with retrieval
+C,A030,T1018,T1018,0,0,1,Correct without retrieval hit
+C,A031,T1021.001,T1563.002,2,1,0,Classification error
+C,A032,T1021.001,T1563.002,2,1,0,Classification error
+C,A035,T1071.001,T1071.001,2,1,1,Correct with retrieval
+C,A036,T1071.001,T1071,3,1,0,Classification error
+C,A041,T1560.001,T1027.015,2,1,0,Classification error
+C,A042,T1560.001,T1560.001,2,1,1,Correct with retrieval
+C,A043,T1486,T1486,1,1,1,Correct with retrieval
+C,A044,T1486,T1486,1,1,1,Correct with retrieval
+C,A045,T1490,T1006,0,0,0,Retrieval-associated error
+C,A046,T1490,T1490,1,1,1,Correct with retrieval
+C,A047,T1070.004,T1070.004,1,1,1,Correct with retrieval
+C,A048,T1070.004,T1070.004,1,1,1,Correct with retrieval
+C,A049,T1098,T1556,0,0,0,Retrieval-associated error
+C,A050,T1098,T1556,3,1,0,Classification error

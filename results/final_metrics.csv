@@ -1,0 +1,4 @@
+model,total_alerts,correct_predictions,incorrect_predictions,accuracy_percent,valid_mitre_ids,valid_id_rate_percent,invalid_mitre_ids,invalid_id_rate_percent,unknown_predictions,parse_errors,valid_but_incorrect,average_response_time,median_response_time,minimum_response_time,maximum_response_time,response_time_std
+A,40,0,40,0.0,25,62.5,15,37.5,0,0,25,4.2506,2.528,1.8848,68.4408,10.4353
+B,40,22,18,55.0,40,100.0,0,0.0,0,0,18,3.7009,3.4282,2.8522,11.5968,1.3463
+C,40,23,17,57.5,40,100.0,0,0.0,0,0,17,4.1133,3.7012,2.6439,12.4744,1.5945

@@ -1,0 +1,71 @@
+timestamp_utc,model,experiment,security_alert,generated_analysis,response_time_seconds
+2026-11-12T19:24:20.620401+00:00,llama3.2,Model A - LLM Only,Multiple failed SSH login attempts were detected from the same IP address. Someone may be trying different passwords to gain unauthorized access.,"**1. Security Alert Summary**
+
+Multiple failed SSH login attempts from the same IP address have been detected, suggesting potential unauthorized access attempts.
+
+**2. Most Likely Attack Technique**
+
+The most likely attack technique is **T1059: Impersonation**.
+
+**3. Evidence and Reasoning**
+
+The evidence for this attack technique is the following:
+
+* Multiple failed SSH login attempts from the same IP address, indicating a coordinated effort to guess or brute-force passwords.
+* The fact that the same IP address is involved in all attempts suggests that the attacker is using a single IP address to launch the attacks, rather than a botnet or a distributed attack.
+* The use of SSH as the target protocol suggests that the attacker is attempting to gain access to a system or network that uses SSH for authentication.
+
+**4. Recommended Defensive Actions**
+
+To mitigate this attack, consider the following defensive actions:
+
+* Enable IP blocking or rate limiting on the SSH server to prevent further login attempts from the same IP address.
+* Enforce strong password policies, including password length, complexity, and rotation requirements.
+* Implement two-factor authentication (2FA) or multi-factor authentication (MFA) to add an additional layer of security.
+* Monitor the system logs for any further suspicious activity.
+* Consider implementing a security information and event management (SIEM) system to detect and respond to potential security incidents.
+
+**5. MITRE ATT&CK References**
+
+The attack technique T1059: Impersonation is associated with the following MITRE ATT&CK tactics:
+
+* T1059.001: Impersonation (using stolen or compromised credentials)
+* T1059.002: Impersonation (using a proxy or intermediate server)
+* T1059.003: Impersonation (using a compromised or stolen device)
+
+Note: The specific MITRE ATT&CK technique ID and name may vary depending on the specific circumstances of the attack.",7.0587
+2026-11-12T19:25:11.766302+00:00,llama3.2,Model A - LLM Only,Multiple failed SSH login attempts were detected from the same IP address. Someone may be trying different passwords to gain unauthorized access.,"**1. Security Alert Summary**
+
+Multiple failed SSH login attempts from the same IP address have been detected, suggesting potential unauthorized access attempts.
+
+**2. Most Likely Attack Technique**
+
+The most likely attack technique is **T1059: Impersonation**.
+
+**3. Evidence and Reasoning**
+
+The evidence for this attack technique is the following:
+
+* Multiple failed SSH login attempts from the same IP address, indicating a coordinated effort to guess or brute-force passwords.
+* The fact that the same IP address is involved in all attempts suggests that the attacker is using a single IP address to launch the attacks, rather than a botnet or a distributed attack.
+* The use of SSH as the target protocol suggests that the attacker is attempting to gain access to a system or network that uses SSH for authentication.
+
+**4. Recommended Defensive Actions**
+
+To mitigate this attack, consider the following defensive actions:
+
+* Enable IP blocking or rate limiting on the SSH server to prevent further login attempts from the same IP address.
+* Enforce strong password policies, including password length, complexity, and rotation requirements.
+* Implement two-factor authentication (2FA) or multi-factor authentication (MFA) to add an additional layer of security.
+* Monitor the system logs for any further suspicious activity.
+* Consider implementing a security information and event management (SIEM) system to detect and respond to potential security incidents.
+
+**5. MITRE ATT&CK References**
+
+The attack technique T1059: Impersonation is associated with the following MITRE ATT&CK tactics:
+
+* T1059.001: Impersonation (using stolen or compromised credentials)
+* T1059.002: Impersonation (using a proxy or intermediate server)
+* T1059.003: Impersonation (using a compromised or stolen device)
+
+Note: The specific MITRE ATT&CK technique ID and name may vary depending on the specific circumstances of the attack.",5.9661

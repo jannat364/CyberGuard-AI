@@ -1,0 +1,606 @@
+﻿alert_id,model,security_alert,expected_id,predicted_id,correct,valid_mitre_id,response,evidence_grounding,unsupported_claims,defensive_recommendations,reference_grounding,uncertainty_handling,reviewer_notes
+A005,A,Endpoint monitoring detected an unexpected PowerShell process running an encoded command after a user opened an untrusted file.,T1059.001,T1003,0,1,"PRIMARY_TECHNIQUE_ID: T1003
+PRIMARY_TECHNIQUE_NAME: Exploiting Vulnerabilities
+
+REASONING:
+The alert indicates that an unexpected PowerShell process is running an encoded command after a user opened an untrusted file. This behavior is consistent with a technique where an attacker uses a vulnerability in the system to execute malicious code. The use of PowerShell, a popular scripting language, and the fact that the command is encoded suggest that the attacker is attempting to evade detection. The timing of the event, immediately after the user opened the untrusted file, implies that the attacker is attempting to capitalize on the user's interaction with the file to execute the malicious command. This behavior is supported by the T1003 technique, which involves exploiting vulnerabilities to execute arbitrary code.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the PowerShell process to determine the encoded command and its potential impact.
+2. Review system logs to identify any other suspicious activity related to the untrusted file.
+3. Run a full system scan to detect and remove any malware.
+4. Implement additional security controls, such as file integrity monitoring and behavioral monitoring, to detect similar attacks.
+
+REFERENCES:
+- T1003: Exploiting Vulnerabilities (https://attack.mitre.org/techniques/T1003/)
+- T1210: Exploiting Vulnerabilities (https://attack.mitre.org/techniques/T1210/)
+- T1211: Exploiting Vulnerabilities (https://attack.mitre.org/techniques/T1211/)",,,,,,
+A005,B,Endpoint monitoring detected an unexpected PowerShell process running an encoded command after a user opened an untrusted file.,T1059.001,T1027.003,0,1,"PRIMARY_TECHNIQUE_ID: T1027.003
+PRIMARY_TECHNIQUE_NAME: Steganography
+
+REASONING:
+The alert indicates that an unexpected PowerShell process was detected running an encoded command after a user opened an untrusted file. This behavior is consistent with the use of steganography techniques to hide malicious code within digital media. The fact that the command was encoded suggests that the attackers used a technique to conceal the malicious payload, making it difficult to detect. This is a characteristic of steganography, which is used to prevent the detection of hidden information.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Analyze the encoded command to determine its purpose and potential malicious activity.
+2. Inspect the PowerShell process to identify any suspicious activity or connections to known malicious actors.
+3. Review system logs to determine if there are any other signs of malicious activity.
+4. Conduct a thorough scan of the endpoint to detect any other potential malware or suspicious files.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1027/003
+- [Duqu](https://attack.mitre.org/software/S0038)
+- [McAfee Malicious Doc Targets Pyeongchang Olympics](https://attack.mitre.org/techniques/T1059/001)",,,,,,
+A005,C,Endpoint monitoring detected an unexpected PowerShell process running an encoded command after a user opened an untrusted file.,T1059.001,T1027.003,0,1,"PRIMARY_TECHNIQUE_ID: T1027.003
+PRIMARY_TECHNIQUE_NAME: Steganography
+
+REASONING:
+The alert indicates that an encoded command was executed by a PowerShell process after a user opened an untrusted file. This behavior is consistent with steganography techniques, where hidden information is concealed within digital media such as images, audio tracks, or text files. The use of PowerShell to execute an encoded command suggests that the adversary may have used steganography to hide the malicious payload within the untrusted file.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Analyze the PowerShell process and its command line arguments to identify the encoded command.
+2. Inspect the untrusted file for any hidden or encoded data.
+3. Check for any suspicious files or folders on the endpoint that may be related to the steganography technique.
+4. Run a full scan of the endpoint using an anti-malware tool to detect and remove any potential malware.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1027/003
+- https://attack.mitre.org/techniques/T1027/004
+- https://attack.mitre.org/techniques/T1216",,,,,,
+A007,A,A Windows workstation unexpectedly launched cmd.exe to execute a sequence of shell commands from an unapproved batch file.,T1059.003,T1059,0,1,"PRIMARY_TECHNIQUE_ID: T1059
+PRIMARY_TECHNIQUE_NAME: Command and Scripting Execution
+
+REASONING:
+The observed behavior of a Windows workstation launching `cmd.exe` to execute a sequence of shell commands from an unapproved batch file is consistent with the Command and Scripting Execution technique (T1059). This technique involves using a command-line interface to execute malicious scripts or commands, often to gain unauthorized access to the system or escalate privileges. The use of an unapproved batch file further suggests that the attack is attempting to bypass normal security controls and execute malicious code.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the batch file and its origin to determine the source of the malicious command sequence.
+2. Review system logs to identify any other suspicious activity related to the batch file or `cmd.exe`.
+3. Run a full system scan using an anti-malware tool to detect and remove any potential malware.
+4. Implement additional security controls, such as file integrity monitoring and access controls, to prevent similar incidents in the future.
+
+REFERENCES:
+- T1059: Command and Scripting Execution
+  - https://attack.mitre.org/techniques/T1059
+- T1210: Exploiting a Network Service
+  - https://attack.mitre.org/techniques/T1210",,,,,,
+A007,B,A Windows workstation unexpectedly launched cmd.exe to execute a sequence of shell commands from an unapproved batch file.,T1059.003,T1059.003,1,1,"PRIMARY_TECHNIQUE_ID: T1059.003
+PRIMARY_TECHNIQUE_NAME: Windows Command Shell
+
+REASONING:
+The security alert indicates that a Windows workstation unexpectedly launched cmd.exe to execute a sequence of shell commands from an unapproved batch file. This behavior is consistent with the description of the Windows Command Shell technique (T1059.003), which states that adversaries may abuse the Windows command shell for execution. The fact that the batch file was unapproved suggests that the adversary may have intentionally or unintentionally exploited a vulnerability in the system's security controls.
+
+DEFENSIVE_ACTIONS:
+Recommend the following defensive investigation steps:
+
+1. Gather logs: Collect and analyze the logs from the Windows workstation to determine the sequence of events leading up to the launch of cmd.exe and the execution of the batch file.
+2. Check for suspicious files: Investigate the batch file that was executed to determine if it was legitimate or malicious.
+3. Verify system configuration: Check the system's configuration to ensure that the Windows command shell is not being used intentionally or unintentionally.
+4. Review security controls: Review the system's security controls, such as Group Policy and application whitelisting, to determine if they were bypassed or compromised.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1059/003
+- https://attack.mitre.org/techniques/T1218/003
+- https://attack.mitre.org/techniques/T1574/007
+- https://attack.mitre.org/techniques/T1202",,,,,,
+A007,C,A Windows workstation unexpectedly launched cmd.exe to execute a sequence of shell commands from an unapproved batch file.,T1059.003,T1059.003,1,1,"PRIMARY_TECHNIQUE_ID: T1059.003
+PRIMARY_TECHNIQUE_NAME: Windows Command Shell
+
+REASONING:
+The observed behavior of the Windows workstation unexpectedly launching `cmd.exe` to execute a sequence of shell commands from an unapproved batch file is supported by the description of the Windows Command Shell technique (T1059.003). This technique describes how adversaries may abuse the Windows command shell for execution, including the use of batch files to execute malicious commands. The fact that the batch file was unapproved suggests that the adversary may have attempted to execute malicious code without the user's knowledge or consent.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Review system logs to determine the sequence of events leading up to the launch of `cmd.exe`.
+2. Inspect the contents of the unapproved batch file to determine the malicious commands being executed.
+3. Verify that the batch file was not modified or tampered with.
+4. Check for any suspicious activity on the system, including unusual network activity or changes to system settings.
+5. Run a full system scan using an anti-malware tool to detect and remove any malicious software.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1059/003
+- https://attack.mitre.org/software/S0106",,,,,,
+A013,A,A new Windows scheduled task was created to launch an unknown executable every time a user logged in.,T1053.005,T1059,0,1,"PRIMARY_TECHNIQUE_ID: T1059
+PRIMARY_TECHNIQUE_NAME: Scheduled Task
+
+REASONING:
+The creation of a new Windows scheduled task to launch an unknown executable every time a user logs in is a common indicator of a Living Off the Land (LOTL) attack. This technique is supported because the attacker is using existing Windows features to execute malicious code, making it difficult to detect. The use of a scheduled task to run the executable at login time suggests that the attacker is attempting to execute the malicious code as soon as possible after the user logs in, increasing the likelihood of successful exploitation.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the scheduled task: Use Windows Task Manager or PowerShell to investigate the newly created scheduled task, including its properties, arguments, and any associated files.
+2. Check for additional tasks: Look for any additional scheduled tasks that may be related to the unknown executable.
+3. Monitor task creation: Set up Windows Event Viewer to monitor task creation and modification events to detect any suspicious activity.
+4. Analyze executable: Use a sandboxing environment or a reverse engineering tool to analyze the unknown executable and determine its purpose.
+
+REFERENCES:
+- T1059.001: Create Scheduled Task
+- T1071: Create Scheduled Task
+- T1210: Use Scheduled Task
+- https://attack.mitre.org/techniques/T1059
+- https://attack.mitre.org/techniques/T1071
+- https://attack.mitre.org/techniques/T1210",,,,,,
+A013,B,A new Windows scheduled task was created to launch an unknown executable every time a user logged in.,T1053.005,T1547.004,0,1,"PRIMARY_TECHNIQUE_ID: T1547.004
+PRIMARY_TECHNIQUE_NAME: Winlogon Helper DLL
+
+REASONING:
+The security alert indicates that a new Windows scheduled task was created to launch an unknown executable every time a user logged in. This behavior is consistent with the description of the Winlogon Helper DLL technique (T1547.004), where adversaries abuse features of Winlogon to execute DLLs and/or executables when a user logs in. The presence of an unknown executable being launched at user login suggests that the task is being used to establish persistence and potentially execute malicious code.
+
+DEFENSIVE_ACTIONS:
+Recommend the following defensive investigation steps:
+
+1. Investigate the task creation process: Review the task creation process to determine how the unknown executable was added to the scheduled task.
+2. Check for suspicious registry modifications: Inspect the Winlogon registry keys (HKLM\Software[\\Wow6432Node\\]\Microsoft\Windows NT\CurrentVersion\Winlogon\ and HKCU\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\) for any suspicious modifications.
+3. Verify the executable's origin: Attempt to determine the origin of the unknown executable and whether it is a legitimate system file or a malicious payload.
+4. Disable the task: Disable the scheduled task to prevent further execution of the unknown executable.
+
+REFERENCES:
+* MITRE ATT&CK ID: T1547.004
+* https://attack.mitre.org/techniques/T1547/004
+* https://attack.mitre.org/techniques/T1053/005 (for context on Windows scheduled tasks)",,,,,,
+A013,C,A new Windows scheduled task was created to launch an unknown executable every time a user logged in.,T1053.005,T1053.005,1,1,"PRIMARY_TECHNIQUE_ID: T1053.005
+PRIMARY_TECHNIQUE_NAME: Scheduled Task
+
+REASONING:
+The security alert indicates that a new Windows scheduled task was created to launch an unknown executable every time a user logged in. This behavior is consistent with the description of the Scheduled Task technique (T1053.005), which involves abusing the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. The fact that the task is launched every time a user logs in suggests that the attacker is attempting to establish persistence on the system.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the task's properties to determine the executable being launched and the user account under which it is running.
+2. Check the task's schedule to determine if it is set to run at system startup or on a recurring basis.
+3. Verify that the task is not set to run with elevated privileges.
+4. Check the system's event logs to see if there are any suspicious activity logs related to the task.
+5. Consider running a full system scan to detect and remove any potential malware.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1053/005
+- https://attack.mitre.org/techniques/T1547/001
+- https://attack.mitre.org/techniques/T1053",,,,,,
+A016,A,An endpoint alert detected a suspicious startup-folder shortcut configured to automatically execute an unapproved program.,T1547.001,T1050,0,0,"PRIMARY_TECHNIQUE_ID: T1050
+PRIMARY_TECHNIQUE_NAME: T1050 - Exploiting a Service on Port 445
+
+REASONING:
+The observed behavior of a suspicious startup-folder shortcut configured to automatically execute an unapproved program is consistent with the exploitation of a service on port 445. This technique is used to exploit Windows operating systems, where the service on port 445 is often used for file and printer sharing. The suspicious shortcut is likely being used to execute a malicious program that leverages this service to gain unauthorized access to the system.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the suspicious shortcut and the unapproved program it is executing.
+2. Check for any other suspicious shortcuts or programs running in the background.
+3. Review system logs to identify any potential malicious activity.
+4. Consider running a full system scan with an anti-malware tool to detect and remove any potential threats.
+
+REFERENCES:
+- T1050: Exploiting a Service on Port 445 (https://attack.mitre.org/techniques/T1050/)
+- T1210: Exploiting a Service on Port 445 (https://attack.mitre.org/techniques/T1210/)",,,,,,
+A016,B,An endpoint alert detected a suspicious startup-folder shortcut configured to automatically execute an unapproved program.,T1547.001,T1547.009,0,1,"PRIMARY_TECHNIQUE_ID: T1547.009
+PRIMARY_TECHNIQUE_NAME: Registry Run Keys / Startup Folder
+
+REASONING:
+The endpoint alert detected a suspicious startup-folder shortcut configured to automatically execute an unapproved program. This technique is supported because the shortcut is referencing a Registry run key, which can be used to achieve persistence by adding a program to a startup folder or referencing it with a Registry run key. The adversary may be using this technique to execute their own malicious payloads, such as a remote access tool, to maintain persistence through system reboots.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Investigate the Registry run key and startup folder configuration to determine if any malicious entries have been added.
+2. Check the system's event logs to see if there are any suspicious activity related to the unapproved program.
+3. Verify that the system's security policies and group policies are up-to-date and configured to block the execution of unapproved programs.
+4. Run a full scan of the endpoint with an anti-malware solution to detect and remove any malicious software.
+
+REFERENCES:
+List supporting MITRE ATT&CK IDs and URLs:
+
+* T1547.009: Registry Run Keys / Startup Folder
+* T1547.001: Registry Run Keys / Startup Folder
+* T1218.007: Msiexec
+* Microsoft Run Key: https://docs.microsoft.com/en-us/windows/win32/shell/shortcuts
+* Microsoft CurrentControlSet Services: https://docs.microsoft.com/en-us/windows/win32/services/currentcontrolset-services
+* Help eliminate unquoted path: https://docs.microsoft.com/en-us/windows/win32/fileio/working-with-file-names#help-eliminate-unquoted-paths",,,,,,
+A016,C,An endpoint alert detected a suspicious startup-folder shortcut configured to automatically execute an unapproved program.,T1547.001,T1547.009,0,1,"PRIMARY_TECHNIQUE_ID: T1547.009
+PRIMARY_TECHNIQUE_NAME: Shortcut Modification
+
+REASONING:
+The endpoint alert detected a suspicious startup-folder shortcut configured to automatically execute an unapproved program. This behavior is consistent with the technique of Shortcut Modification, where an adversary creates or modifies shortcuts to execute a program during system boot or user login. The use of a shortcut to execute an unapproved program suggests that the adversary is attempting to establish persistence and potentially gain unauthorized access to the system.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Investigate the contents of the shortcut and verify that it is not a legitimate program.
+2. Check the system's startup folder for any other suspicious shortcuts or programs.
+3. Review the system's Registry settings to ensure that no malicious entries have been added.
+4. Monitor system activity for any signs of suspicious behavior.
+5. Consider running a full system scan with an anti-malware tool to detect and remove any potential malware.
+
+REFERENCES:
+* https://attack.mitre.org/techniques/T1547/009
+* https://attack.mitre.org/techniques/T1547/001
+* https://attack.mitre.org/techniques/T1176/001
+
+ADVANCED EVIDENCE-BASED CLASSIFICATION:
+
+1. Separate observations from assumptions.
+2. Compare the retrieved techniques.
+3. Prefer the best-supported technique.
+4. Reject techniques that require evidence not present in the alert.
+5. Explain uncertainty and alternatives.
+6. Cite only references in retrieved context.
+7. Never invent technique IDs or URLs.
+
+RETRIEVED CONTEXT:
+The alert detected a suspicious startup-folder shortcut configured to automatically execute an unapproved program. This behavior is consistent with the technique of Shortcut Modification, where an adversary creates or modifies shortcuts to execute a program during system boot or user login.",,,,,,
+A017,A,A suspicious application repeatedly captured images of the user's desktop without permission.,T1113,T1055,0,1,"PRIMARY_TECHNIQUE_ID: T1055
+PRIMARY_TECHNIQUE_NAME: Exfiltration over HTTP
+
+REASONING:
+The suspicious application's behavior of capturing images of the user's desktop without permission is indicative of exfiltration, a key component of the T1055 technique. Exfiltration involves the transfer of sensitive data out of a network, often through non-traditional means. In this case, the application is capturing desktop images, which could potentially contain sensitive information, and transferring them over HTTP, a common protocol for web-based communication. This behavior is consistent with the T1055 technique, which involves the exfiltration of data through non-traditional means.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the application's permissions and ensure it has the necessary access to capture desktop images.
+2. Monitor the application's network activity to detect any suspicious communication.
+3. Implement a solution to block or restrict the application's ability to capture desktop images.
+
+REFERENCES:
+- T1055: Exfiltration over HTTP (https://attack.mitre.org/techniques/T1055/)
+- T1210: Network Service Use (https://attack.mitre.org/techniques/T1210/)",,,,,,
+A017,B,A suspicious application repeatedly captured images of the user's desktop without permission.,T1113,T1113,1,1,"PRIMARY_TECHNIQUE_ID: T1113
+PRIMARY_TECHNIQUE_NAME: Screen Capture
+
+REASONING:
+The observed behavior of a suspicious application repeatedly capturing images of the user's desktop without permission is consistent with the technique of Screen Capture (T1113). This technique involves taking screenshots of the desktop to gather information over the course of an operation. The fact that the application is capturing images without permission suggests that it is attempting to steal sensitive information from the user's system.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Investigate the application's permissions and ensure that it does not have elevated privileges.
+2. Monitor system logs to identify any suspicious activity related to screen captures.
+3. Check for any additional malicious activity, such as keyloggers or screen scrapers.
+4. Consider running a full system scan with an anti-malware tool to detect and remove any potential threats.
+
+REFERENCES:
+List supporting MITRE ATT&CK IDs and URLs:
+
+* T1113: Screen Capture
+* https://attack.mitre.org/techniques/T1113
+* T1027.003: Steganography (although not directly related, it's worth noting that steganography can be used to hide malicious activity)
+* https://attack.mitre.org/techniques/T1027/003",,,,,,
+A017,C,A suspicious application repeatedly captured images of the user's desktop without permission.,T1113,T1113,1,1,"PRIMARY_TECHNIQUE_ID: T1113
+PRIMARY_TECHNIQUE_NAME: Screen Capture
+
+REASONING:
+The observed behavior of the suspicious application repeatedly capturing images of the user's desktop without permission is consistent with the technique of Screen Capture (T1113). This technique involves taking screenshots of the desktop to gather information over the course of an operation. The fact that the application is capturing images without permission suggests that it may be used to steal sensitive information or exfiltrate data.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Review system logs to determine the frequency and duration of the image captures.
+2. Check for any suspicious applications or processes running in the background.
+3. Verify that the user's desktop images are not being stored or transmitted to an external location.
+4. Run a full system scan using an anti-malware tool to detect and remove any malicious software.
+
+REFERENCES:
+List supporting MITRE ATT&CK IDs and URLs:
+
+* T1113: Screen Capture
+* https://attack.mitre.org/techniques/T1113
+* T1563.002: RDP Hijacking (related to screen capture and exfiltration of sensitive information)
+* https://attack.mitre.org/techniques/T1563/002
+
+ADVANCED EVIDENCE-BASED CLASSIFICATION:
+
+1. Separate observations from assumptions.
+2. Compare the retrieved techniques.
+3. Prefer the best-supported technique.
+4. Reject techniques that require evidence not present in the alert.
+5. Explain uncertainty and alternatives.
+6. Cite only references in retrieved context.
+7. Never invent technique IDs or URLs.
+
+RETRIEVED CONTEXT:
+The suspicious application's behavior is consistent with the technique of Screen Capture (T1113). However, the fact that it is capturing images without permission suggests that it may be used for malicious purposes. Further investigation is required to determine the intentions of the application and the potential risks it poses to the system.",,,,,,
+A022,A,Endpoint logs showed an unauthorized script enumerating directory contents and file names on a workstation.,T1083,T1050,0,0,"PRIMARY_TECHNIQUE_ID: T1050
+PRIMARY_TECHNIQUE_NAME: T1050 - Enumerate
+
+REASONING:
+The observed behavior of an unauthorized script enumerating directory contents and file names on a workstation is consistent with the Enumerate technique (T1050). This technique involves gathering information about the target system, in this case, the workstation, by listing its files and directories. The script's actions, such as listing directory contents and file names, are typical indicators of this technique.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the script's origin and purpose.
+2. Check for any suspicious scripts or processes running on the workstation.
+3. Review system logs for any other suspicious activity.
+4. Conduct a thorough scan of the workstation for any potential malware or unauthorized software.
+
+REFERENCES:
+- T1050: Enumerate - https://attack.mitre.org/techniques/T1050
+- T1210: Exploit Public-Facing Application - https://attack.mitre.org/techniques/T1210",,,,,,
+A022,B,Endpoint logs showed an unauthorized script enumerating directory contents and file names on a workstation.,T1083,T1216,0,1,"PRIMARY_TECHNIQUE_ID: T1216
+PRIMARY_TECHNIQUE_NAME: System Script Proxy Execution
+
+REASONING:
+The observed behavior of an unauthorized script enumerating directory contents and file names on a workstation is consistent with the System Script Proxy Execution technique (T1216). This technique involves using trusted scripts, often signed with certificates, to proxy the execution of malicious files. The script in question may be using this technique to enumerate directory contents and file names, potentially to gather information about the system or to prepare the ground for further malicious activity.
+
+DEFENSIVE_ACTIONS:
+Recommend the following defensive investigation steps:
+
+1. Analyze the script in question to determine its origin and purpose.
+2. Check for any suspicious files or directories on the system that may be related to the script.
+3. Verify that all scripts and executables on the system are legitimate and have not been tampered with.
+4. Monitor system logs for any further suspicious activity.
+5. Consider running a full system scan with an anti-malware tool to detect and remove any potential threats.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1216
+- https://attack.mitre.org/techniques/T1216/002",,,,,,
+A022,C,Endpoint logs showed an unauthorized script enumerating directory contents and file names on a workstation.,T1083,T1216,0,1,"PRIMARY_TECHNIQUE_ID: T1216
+PRIMARY_TECHNIQUE_NAME: System Script Proxy Execution
+
+REASONING:
+The observed behavior of an unauthorized script enumerating directory contents and file names on a workstation is consistent with the System Script Proxy Execution technique. This technique involves using trusted scripts, often signed with certificates, to proxy the execution of malicious files. The script in question may be using this technique to bypass application control and signature validation on the system, potentially allowing it to execute malicious files.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the script's origin and authenticity.
+2. Check for any signs of malicious activity or indicators of compromise.
+3. Review system logs for any suspicious activity.
+4. Ensure that all scripts and executables are signed with trusted certificates.
+5. Implement additional security measures to prevent similar incidents.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1216
+- https://attack.mitre.org/techniques/T1216/002",,,,,,
+A031,A,An unusual remote desktop session was established from one internal workstation to another using RDP.,T1021.001,T1055,0,1,"PRIMARY_TECHNIQUE_ID: T1055
+PRIMARY_TECHNIQUE_NAME: Exfiltration Over Network
+
+REASONING:
+The unusual remote desktop session established from one internal workstation to another using RDP indicates a potential lateral movement or exfiltration of data. This technique is supported as the attacker may be attempting to transfer sensitive information or access resources without being detected. The use of RDP, a commonly used protocol for remote access, suggests that the attacker may be attempting to maintain a low-privilege presence within the network.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the user account and workstation involved in the RDP session to determine the legitimacy of the connection.
+2. Review network logs and security event data to identify any other suspicious activity.
+3. Check for any unauthorized changes to network settings or configurations.
+4. Consider implementing additional authentication controls, such as multi-factor authentication, to prevent similar unauthorized access in the future.
+
+REFERENCES:
+- T1055: Exfiltration Over Network (https://attack.mitre.org/techniques/T1055/)
+- T1210: Privilege Escalation (https://attack.mitre.org/techniques/T1210/)
+- T1211: Privilege Escalation (https://attack.mitre.org/techniques/T1211/)",,,,,,
+A031,B,An unusual remote desktop session was established from one internal workstation to another using RDP.,T1021.001,T1563.002,0,1,"PRIMARY_TECHNIQUE_ID: T1563.002
+PRIMARY_TECHNIQUE_NAME: RDP Hijacking
+
+REASONING:
+The security alert indicates that an unusual remote desktop session was established from one internal workstation to another using RDP. This behavior is consistent with the description of RDP hijacking, where an adversary hijacks a legitimate user's remote desktop session to move laterally within an environment. The fact that the session was established from one internal workstation to another suggests that the attacker may be attempting to move laterally within the network, potentially gaining access to sensitive resources or escalating privileges.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Investigate the user account and session details to determine if the session was legitimate or if it was hijacked.
+2. Check the system logs and event viewer for any suspicious activity related to RDP or remote desktop sessions.
+3. Verify that the RDP protocol is configured correctly and that any necessary security settings are in place.
+4. Check for any signs of malware or unauthorized software installations on the affected workstations.
+5. Consider implementing additional security measures, such as multi-factor authentication or session monitoring, to prevent similar incidents in the future.
+
+REFERENCES:
+- MITRE ATT&CK ID: T1563.002
+- https://attack.mitre.org/techniques/T1563/002
+- https://attack.mitre.org/techniques/T1021/002
+- https://attack.mitre.org/techniques/T1219/002",,,,,,
+A031,C,An unusual remote desktop session was established from one internal workstation to another using RDP.,T1021.001,T1563.002,0,1,"PRIMARY_TECHNIQUE_ID: T1563.002
+PRIMARY_TECHNIQUE_NAME: RDP Hijacking
+
+REASONING:
+The alert indicates an unusual remote desktop session was established from one internal workstation to another using RDP. This behavior is consistent with the description of RDP hijacking, where an adversary hijacks a legitimate user's remote desktop session to move laterally within an environment. The fact that the session was established from one internal workstation to another suggests that the attacker may be attempting to move laterally within the network.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Review system logs to identify the user who initiated the RDP session and the IP address of the workstation that established the session.
+2. Check for any suspicious activity on the affected workstation, such as unusual network activity or changes to system settings.
+3. Verify that the RDP session was indeed legitimate and not a result of a phishing attack or other social engineering tactic.
+4. Investigate the network connections and determine if there are any other suspicious connections or activity.
+5. Consider implementing additional security measures, such as multi-factor authentication or network segmentation, to prevent similar incidents in the future.
+
+REFERENCES:
+- T1563.002: RDP Hijacking
+- https://attack.mitre.org/techniques/T1563/002
+
+ADVANCED EVIDENCE-BASED CLASSIFICATION:
+
+1. Separate observations from assumptions.
+2. Compare the retrieved techniques.
+3. Prefer the best-supported technique.
+4. Reject techniques that require evidence not present in the alert.
+5. Explain uncertainty and alternatives.
+6. Cite only references in retrieved context.
+
+RETRIEVED CONTEXT:
+The alert indicates an unusual RDP session was established from one internal workstation to another. This behavior is consistent with the description of RDP hijacking.",,,,,,
+A032,A,Security logs showed an unauthorized remote interactive desktop connection to a Windows server.,T1021.001,T1055,0,1,"PRIMARY_TECHNIQUE_ID: T1055
+PRIMARY_TECHNIQUE_NAME: Exfiltration Over Network
+
+REASONING:
+The observed behavior of an unauthorized remote interactive desktop connection to a Windows server suggests that an attacker is attempting to exfiltrate sensitive data from the server. This technique is supported because remote interactive desktop connections can be used to access and manipulate sensitive data on the server, and unauthorized access to such connections indicates a potential security breach.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the Windows server logs to determine the source and destination of the unauthorized connection.
+2. Check for any suspicious files or processes running on the server.
+3. Review the server's access controls and authentication mechanisms to ensure they are secure.
+4. Consider implementing additional security measures, such as network segmentation or intrusion detection systems, to detect and prevent similar unauthorized connections in the future.
+
+REFERENCES:
+- T1055: Exfiltration Over Network (https://attack.mitre.org/techniques/T1055/)
+- T1210: Network Service Scan (https://attack.mitre.org/techniques/T1210/)",,,,,,
+A032,B,Security logs showed an unauthorized remote interactive desktop connection to a Windows server.,T1021.001,T1563.002,0,1,"PRIMARY_TECHNIQUE_ID: T1563.002
+PRIMARY_TECHNIQUE_NAME: RDP Hijacking
+
+REASONING:
+The security logs indicate an unauthorized remote interactive desktop connection to a Windows server. This behavior is consistent with the RDP Hijacking technique, where an adversary hijacks a legitimate user's remote desktop session to move laterally within an environment. The fact that the connection is unauthorized suggests that the adversary may have stolen or compromised the legitimate user's credentials to establish the connection.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Review system logs to identify the source IP address and user credentials associated with the unauthorized connection.
+2. Check for any suspicious activity on the Windows server, such as unusual network traffic or changes to system settings.
+3. Verify that all remote desktop connections are properly authenticated and authorized using two-factor authentication (2FA) or multi-factor authentication (MFA).
+4. Investigate if any legitimate users have been compromised or if their credentials have been stolen.
+5. Check for any signs of malware or unauthorized software installed on the Windows server.
+
+REFERENCES:
+- MITRE ATT&CK ID: T1563.002
+- https://attack.mitre.org/techniques/T1563/002
+- https://attack.mitre.org/techniques/T1021/001
+- https://attack.mitre.org/techniques/T1219
+- https://attack.mitre.org/techniques/T1021.006
+- https://attack.mitre.org/techniques/T1219.002",,,,,,
+A032,C,Security logs showed an unauthorized remote interactive desktop connection to a Windows server.,T1021.001,T1563.002,0,1,"PRIMARY_TECHNIQUE_ID: T1563.002
+PRIMARY_TECHNIQUE_NAME: RDP Hijacking
+
+REASONING:
+The security logs indicate an unauthorized remote interactive desktop connection to a Windows server. This behavior is consistent with the RDP Hijacking technique, where an adversary hijacks a legitimate user's remote desktop session to move laterally within an environment. The fact that the connection is unauthorized suggests that the adversary may have stolen or compromised the legitimate user's credentials to gain access to the remote session.
+
+DEFENSIVE_ACTIONS:
+Recommend the following defensive investigation steps:
+
+1. Review the security logs to identify the IP address and username associated with the unauthorized connection.
+2. Check the Windows server's remote desktop settings to ensure that only authorized users have access to the server.
+3. Verify that the server's firewall rules are configured to restrict incoming RDP connections to only trusted IP addresses.
+4. Run a network traffic analysis to identify any suspicious activity related to the unauthorized connection.
+5. Conduct a thorough review of the server's security logs to identify any other potential security incidents.
+
+REFERENCES:
+- T1563.002: RDP Hijacking
+  https://attack.mitre.org/techniques/T1563/002
+- T1021.001: Remote Desktop Protocol
+  https://attack.mitre.org/techniques/T1021/001
+- T1219: Remote Access Tools
+  https://attack.mitre.org/techniques/T1219
+- T1021.006: Windows Remote Management
+  https://attack.mitre.org/techniques/T1021/006
+- T1219.002: Remote Desktop Software
+  https://attack.mitre.org/techniques/T1219/002
+
+ADVANCED EVIDENCE-BASED CLASSIFICATION:
+
+1. Separate observations from assumptions.
+2. Compare the retrieved techniques.
+3. Prefer the best-supported technique.
+4. Reject techniques that require evidence not present in the alert.
+5. Explain uncertainty and alternatives.
+6. Cite only references in retrieved context.
+7. Never invent technique IDs or URLs.
+
+RETRIEVED CONTEXT:
+The security alert indicates an unauthorized remote interactive desktop connection to a Windows server, which is consistent with the RDP Hijacking technique. The fact that the connection is unauthorized suggests that the adversary may have stolen or compromised the legitimate user's credentials to gain access to the remote session.",,,,,,
+A048,A,A suspicious program removed temporary payload files and execution artifacts from a compromised workstation.,T1070.004,T1053,0,1,"PRIMARY_TECHNIQUE_ID: T1053
+PRIMARY_TECHNIQUE_NAME: Use of Ephemeral Tooling
+
+REASONING:
+The suspicious program's removal of temporary payload files and execution artifacts from the compromised workstation suggests the use of ephemeral tooling. This technique is used to avoid detection by removing evidence of the attack, making it difficult for security analysts to identify the tactics, techniques, and procedures (TTPs) used by the attacker. The fact that the program removed these files indicates that it was designed to be temporary and not leave behind any permanent evidence, which is a characteristic of ephemeral tooling.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the program's command and control (C2) infrastructure to understand its communication patterns and potential command and control (C2) servers.
+2. Analyze the program's behavior and identify any other suspicious activities, such as network communication or file modifications.
+3. Conduct a thorough forensic analysis of the compromised workstation to identify any other potential artifacts or evidence of the attack.
+
+REFERENCES:
+- T1053: Use of Ephemeral Tooling (https://attack.mitre.org/techniques/T1053/)
+- T1071: Network Scanning (https://attack.mitre.org/techniques/T1071/)
+- T1083: File and Directory Modification (https://attack.mitre.org/techniques/T1083/)",,,,,,
+A048,B,A suspicious program removed temporary payload files and execution artifacts from a compromised workstation.,T1070.004,T1070.004,1,1,"PRIMARY_TECHNIQUE_ID: T1070.004
+PRIMARY_TECHNIQUE_NAME: File Deletion
+
+REASONING:
+The observed behavior of a suspicious program removing temporary payload files and execution artifacts from a compromised workstation is consistent with the File Deletion technique (T1070.004). This technique is used by adversaries to remove files and artifacts left behind by their intrusion activity, making it more difficult for security tools to detect and analyze their actions. The removal of temporary payload files and execution artifacts suggests that the adversary is attempting to erase evidence of their presence on the system.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Collect and analyze the files and artifacts removed by the suspicious program to understand the nature of the payload and the adversary's actions.
+2. Review system logs and event logs to identify the suspicious program and its actions.
+3. Run a full system scan using anti-malware software to detect and remove any remaining malware.
+4. Use file system forensic tools to recover deleted files and analyze their contents.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1070/004
+- https://attack.mitre.org/techniques/T1564",,,,,,
+A048,C,A suspicious program removed temporary payload files and execution artifacts from a compromised workstation.,T1070.004,T1070.004,1,1,"PRIMARY_TECHNIQUE_ID: T1070.004
+PRIMARY_TECHNIQUE_NAME: File Deletion
+
+REASONING:
+The observed behavior of the suspicious program removing temporary payload files and execution artifacts from a compromised workstation is consistent with the File Deletion technique (T1070.004). This technique is used by adversaries to remove files and artifacts left behind by their intrusion activity, making it more difficult for security tools to detect and analyze their actions. The removal of temporary payload files and execution artifacts suggests that the adversary is attempting to erase evidence of their presence on the system.
+
+DEFENSIVE_ACTIONS:
+Recommend defensive investigation steps:
+
+1. Collect and analyze the files and artifacts removed by the suspicious program to understand the nature of the payload and the adversary's actions.
+2. Review system logs and event logs to identify any suspicious activity or anomalies related to the removal of files and artifacts.
+3. Conduct a thorough scan of the system for any remaining malware or suspicious files.
+4. Implement additional security measures, such as file integrity monitoring and system hardening, to prevent similar incidents in the future.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1070/004
+- Microsoft SDelete (Citation: Microsoft SDelete July 2016)
+- [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059)
+
+ADVANCED EVIDENCE-BASED CLASSIFICATION:
+
+1. Separate observations from assumptions.
+2. Compare the retrieved techniques.
+3. Prefer the best-supported technique.
+4. Reject techniques that require evidence not present in the alert.
+5. Explain uncertainty and alternatives.
+6. Cite only references in retrieved context.
+7. Never invent technique IDs or URLs.
+
+RETRIEVED CONTEXT:
+The alert describes a suspicious program removing temporary payload files and execution artifacts from a compromised workstation, which is consistent with the File Deletion technique (T1070.004).",,,,,,
+A050,A,Identity monitoring detected an unexpected change to a user account that added a new attacker-controlled authentication method.,T1098,T1051,0,0,"PRIMARY_TECHNIQUE_ID: T1051
+PRIMARY_TECHNIQUE_NAME: Impersonation
+
+REASONING:
+The alert indicates that an unexpected change was detected in a user account, specifically the addition of a new attacker-controlled authentication method. This behavior is consistent with the Impersonation technique, where an attacker attempts to gain access to a user's account by adding a new authentication method controlled by the attacker. The use of an attacker-controlled authentication method suggests that the attacker is attempting to bypass the user's normal authentication mechanisms, thereby impersonating the user.
+
+DEFENSIVE_ACTIONS:
+1. Investigate the user account changes to determine the source of the new authentication method.
+2. Verify the legitimacy of the new authentication method and its connection to the user account.
+3. Monitor the user account for further suspicious activity.
+
+REFERENCES:
+- T1051: Impersonation (https://attack.mitre.org/techniques/T1051/)
+- T1210: Privilege Misuse (https://attack.mitre.org/techniques/T1210/)",,,,,,
+A050,B,Identity monitoring detected an unexpected change to a user account that added a new attacker-controlled authentication method.,T1098,T1556,0,1,"PRIMARY_TECHNIQUE_ID: T1556
+PRIMARY_TECHNIQUE_NAME: Modify Authentication Process
+
+REASONING:
+The security alert indicates that an unexpected change was detected to a user account, specifically the addition of a new attacker-controlled authentication method. This behavior is consistent with the MITRE ATT&CK technique ""Modify Authentication Process"" (T1556), which involves modifying authentication mechanisms and processes to access user credentials or enable otherwise unwarranted access to accounts. The addition of a new authentication method by an attacker-controlled account suggests that the attacker is attempting to bypass normal authentication controls and gain unauthorized access to the system.
+
+DEFENSIVE_ACTIONS:
+Recommend the following defensive investigation steps:
+
+1. Investigate the user account changes to determine the scope and impact of the modification.
+2. Verify the authenticity of the user account and the added authentication method.
+3. Check for any other suspicious activity related to the user account or authentication methods.
+4. Review system logs and security event data to identify any potential indicators of compromise.
+5. Consider implementing additional authentication controls, such as multi-factor authentication, to prevent similar attacks in the future.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1556
+- https://attack.mitre.org/techniques/T1586 (Compromise Accounts)
+- https://attack.mitre.org/techniques/T1098 (Account Manipulation)
+- https://attack.mitre.org/techniques/T1550 (Use Alternate Authentication Material)",,,,,,
+A050,C,Identity monitoring detected an unexpected change to a user account that added a new attacker-controlled authentication method.,T1098,T1556,0,1,"PRIMARY_TECHNIQUE_ID: T1556
+PRIMARY_TECHNIQUE_NAME: Modify Authentication Process
+
+REASONING:
+The security alert indicates that an unexpected change was detected to a user account, specifically the addition of a new attacker-controlled authentication method. This behavior is consistent with the MITRE ATT&CK technique ""Modify Authentication Process"" (T1556), which involves modifying authentication mechanisms and processes to access user credentials or enable otherwise unwarranted access to accounts. The addition of a new authentication method by an attacker-controlled account suggests that the attacker is attempting to bypass normal authentication controls and gain unauthorized access to the system.
+
+DEFENSIVE_ACTIONS:
+Recommend the following defensive investigation steps:
+
+1. Investigate the user account changes to determine the scope and impact of the modification.
+2. Verify the authenticity of the user account and the added authentication method.
+3. Check for any other suspicious activity related to the user account or authentication methods.
+4. Review system logs and security event data to identify any potential indicators of compromise.
+5. Consider implementing additional authentication controls or monitoring to detect similar changes in the future.
+
+REFERENCES:
+- https://attack.mitre.org/techniques/T1556
+- https://attack.mitre.org/techniques/T1078",,,,,,
